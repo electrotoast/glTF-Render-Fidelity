@@ -15,12 +15,6 @@ try {
 await sharp(workerData.src)
   .resize(512)
   .webp({quality: 90})
-  .toFile(workerData.tgt, (err) => {
-    if (err) {
-      console.log('Error processing image:', workerData.tgt);
-    } else {
-      console.log('Image successfully saved:', workerData.tgt);
-    }
-});
+  .toFile(workerData.tgt);
 
 parentPort.postMessage(result); // Send the result back to the main thread

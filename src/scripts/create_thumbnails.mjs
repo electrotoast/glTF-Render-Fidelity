@@ -31,6 +31,7 @@ await (async () => {
     const tgt_directory = path.dirname(tgt_f);
     const filename = path.basename(src_relative_file, path.extname(src_relative_file));
     const ext = path.extname(f);
+    if (!ext || ext.toLowerCase() === '.json') continue;
     tasks.push({
       src: f,
       tgt: tgt_directory + '/' + filename + '.thumb' + '.webp',
@@ -59,12 +60,12 @@ function runWorker(filePath, workerData) {
 
 // Main function to start multiple workers
 async function runTasks() {
-  const workers = tasks.map((task) =>
-    runWorker('./src/scripts/thumbnail_worker.mjs', task)
-  );
-
-  const results = await Promise.all(workers);
-  return results;
+  const batchSize = 4;
+  for (let i = 0; i < tasks.length; i += batchSize) {
+    await Promise.all(tasks.slice(i, i + batchSize).map(task =>
+      runWorker('./src/scripts/thumbnail_worker.mjs', task)
+    ));
+  }
 }
 
-await runTasks().catch((err) => console.error(err));
+await runTasks();
