@@ -39,6 +39,8 @@ const official_engine_names = new Map([
   ["stellar",       "Dassault STELLAR"],
   ["vray" ,         "Chaos Group V-Ray"],
   ["blender-cycles","Blender Cycles"],
+  ["3ds-max-nitrous", "3ds Max Nitrous Viewport"],
+  ["3ds-max-arnold-accelerated", "3ds Max Arnold Accelerated Viewport"],
   //["rhodonite","rhodonite"]
 ]);
 

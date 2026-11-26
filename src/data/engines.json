@@ -38,5 +38,15 @@
         "name": "Blender Cycles",
         "label": "Blender Cycles",
         "description": "Cycles is a physically based production renderer developed by the Blender project. The source code is available under the Apache License v2, and can be integrated in open source and commercial software"
+    },
+    "3ds-max-nitrous": {
+        "name": "3ds Max Nitrous Viewport",
+        "label": "3ds Max Nitrous Viewport",
+        "description": "Static captures from the Nitrous viewport in Autodesk 3ds Max on Windows."
+    },
+    "3ds-max-arnold-accelerated": {
+        "name": "3ds Max Arnold Accelerated Viewport",
+        "label": "3ds Max Arnold Accelerated Viewport",
+        "description": "Static captures from the Arnold Accelerated Viewport in Autodesk 3ds Max on Windows."
     }
 }
